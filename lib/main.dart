@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'map_screen.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 class StopModel {
   final String dayTitle;
   final String routeText;
@@ -16,7 +17,10 @@ class StopModel {
   });
 }
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: "env.txt");
+
   runApp(const PCSMeApp());
 }
 

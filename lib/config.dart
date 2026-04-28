@@ -1,1 +1,5 @@
-const MAPBOX_TOKEN = "YOUR_MAPBOX_TOKEN";
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+class Config {
+  static String get mapboxToken => dotenv.env['MAPBOX_TOKEN'] ?? '';
+}

@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:flutter_tts/flutter_tts.dart';
 
 
+
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
 
@@ -66,7 +67,7 @@ Future<void> fetchRoute() async {
   final url =
       "https://api.mapbox.com/directions/v5/mapbox/driving/"
       "${start.longitude},${start.latitude};${end.longitude},${end.latitude}"
-      "?overview=full&steps=true&geometries=geojson&access_token=$MAPBOX_TOKEN";
+      "?overview=full&steps=true&geometries=geojson&access_token=${Config.mapboxToken}";
 
   final response = await http.get(Uri.parse(url));
 
@@ -549,7 +550,7 @@ color: label == "Fuel" && showFuel
             ),
             children: [
               TileLayer(
-                urlTemplate: 'https://api.mapbox.com/styles/v1/mapbox/navigation-day-v1/tiles/256/{z}/{x}/{y}@2x?access_token=$MAPBOX_TOKEN',
+                urlTemplate: 'https://api.mapbox.com/styles/v1/mapbox/navigation-day-v1/tiles/256/{z}/{x}/{y}@2x?access_token=${Config.mapboxToken}',
                 userAgentPackageName: 'com.example.pcs_me_app',
               ),
               PolylineLayer(
